@@ -31,7 +31,7 @@ body { overflow-x: hidden; }
 .brand .brand__partner { height: 34px; padding-left: var(--space-4); border-left: 2px solid var(--gray-200); box-sizing: content-box; }
 .brand span { font-family: var(--font-display); font-size: .78rem; line-height: 1.25; font-weight: 600; color: var(--lav-700); border-left: 2px solid var(--gray-200); padding-left: var(--space-3); max-width: 15ch; }
 .menu { display: flex; align-items: center; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
-.menu a { display: block; font-family: var(--font-display); font-weight: 500; font-size: .95rem; color: var(--lav-800); text-decoration: none; padding: .55em .8em; border-radius: var(--radius-pill); }
+.menu a { display: block; white-space: nowrap; font-family: var(--font-display); font-weight: 500; font-size: .95rem; color: var(--lav-800); text-decoration: none; padding: .55em .8em; border-radius: var(--radius-pill); }
 .menu a:hover { background: var(--lav-50); }
 .menu a[aria-current="page"] { background: var(--lav-100); color: var(--lav-900); }
 .site-nav .btn { min-height: 44px; padding: .6em 1.25em; font-size: .85rem; }
@@ -39,7 +39,7 @@ body { overflow-x: hidden; }
 .menu-toggle svg { width: 24px; height: 24px; }
 .menu__lang { display: none; }
 @media (max-width: 1100px) { .brand span { display: none; } }
-@media (max-width: 1023px) {
+@media (max-width: 1179px) {
   .menu-toggle { display: inline-flex; }
   /* backdrop-filter by z hlavičky udělal kontejner pro position:fixed a menu by se nevešlo na obrazovku */
   .site-nav { backdrop-filter: none; background: var(--white); }
@@ -56,7 +56,7 @@ body { overflow-x: hidden; }
   .menu-backdrop { position: fixed; inset: 0; background: rgb(46 45 82 / .45); z-index: 55; opacity: 0; pointer-events: none; transition: opacity .3s; }
   .menu-backdrop[data-open="true"] { opacity: 1; pointer-events: auto; }
 }
-@media (min-width: 1024px) { .menu-close, .menu-backdrop, .menu__cta { display: none !important; } }
+@media (min-width: 1180px) { .menu-close, .menu-backdrop, .menu__cta { display: none !important; } }
 /* na mobilu je znak EU vysoký cca 38 px – loga partnerů nesmí být vyšší */
 @media (max-width: 639px) { .brand img { height: 34px; } .brand .brand__partner { height: 24px; padding-left: var(--space-3); } .brand { gap: var(--space-3); } .site-nav__in { min-height: 64px; } }
 
@@ -362,3 +362,20 @@ body { overflow-x: hidden; }
 .notfound { display: grid; gap: var(--space-6); align-items: center; padding-block: var(--space-section); }
 @media (min-width: 900px) { .notfound { grid-template-columns: 1fr 320px; } }
 .notfound img { height: 300px; width: auto; justify-self: center; }
+
+/* Interaktivní ukázky – karty online her */
+.game-grid { align-items: stretch; }
+.game-card { cursor: default; }
+.game-card:hover { transform: none; }
+.game-card__media { position: relative; display: block; }
+.game-card__play { position: absolute; right: var(--space-4); bottom: var(--space-4); width: 56px; height: 56px; border-radius: 50%; background: var(--sun-400); color: var(--lav-900); display: grid; place-items: center; box-shadow: var(--shadow-lift); transition: transform .2s var(--ease); }
+.game-card__play svg { width: 26px; height: 26px; margin-left: 3px; }
+.game-card:hover .game-card__play { transform: scale(1.08); }
+.game-card__name { margin: 0; font-family: var(--font-display); font-weight: 600; color: var(--lav-700); }
+.game-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding-top: var(--space-2); }
+.game-card__actions .btn { min-height: 44px; }
+.game-card__more { font-weight: 600; color: var(--lav-700); }
+@media (min-width: 640px) and (max-width: 1199px) { .game-grid.grid--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .game-grid.grid--4 { grid-template-columns: repeat(4, 1fr); } }
+.game-card__media { background: var(--lav-500); }
+.game-card__media img { object-fit: contain; }
